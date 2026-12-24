@@ -72,7 +72,7 @@ keep the exercises realistic and the defensive side genuinely isolated.
 |[`network-diagrams/`](./network-diagrams)|Network topology and NAT/routing diagrams|
 |[`cti-reports/`](./cti-reports)|Threat intelligence analyses (APT/malware campaigns) using OpenCTI/MISP|
 |[`docs/`](./docs)|Lab build documentation, [SOAR integration and detection-engineering lessons learned](./docs/soar-shuffle-and-lessons-learned.md)|
-|[`screenshots/`](./screenshots)|Supporting evidence referenced in writeups|
+|[`screenshots/`](./screenshots)|Evidence screenshots (used in writeup #02; the other writeups include raw log excerpts in the text)|
 
 ---
 
