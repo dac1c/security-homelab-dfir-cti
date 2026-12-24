@@ -207,6 +207,12 @@ not cover.
 
 ---
 
+## Evidence
+
+No screenshots from this exercise were retained, and the lab no longer exists. The evidence is text from the original run: the command and the full `secretsdump.py` console output (credential material redacted) in the Appendix, the Windows events and Wazuh base rule IDs described in Detection Analysis, and the correlation rule documented in `detection-rules/100012-credential-dumping-correlation.md`.
+
+---
+
 ## Appendix
 
 **Full `secretsdump.py` output** (credential material redacted):

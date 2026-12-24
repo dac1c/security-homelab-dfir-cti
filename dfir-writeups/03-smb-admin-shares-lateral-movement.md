@@ -290,6 +290,12 @@ Recommendation #4 is closed. The manager was snapshotted (VMware) immediately af
 
 ---
 
+## Evidence
+
+No screenshots from this exercise were retained, and the lab no longer exists. The evidence in this writeup is text taken from the original run: the attack commands and tool output in Technical Findings, the Wazuh alert fields for rules 92650 and 92052 (with timestamps), and the custom rule XML, the two bugs found, and the alert fields from the live re-run in the Update section.
+
+---
+
 ## Appendix
 
 - Attack tool: Impacket `impacket-psexec` (Impacket v0.14.0.dev0, Fortra)
