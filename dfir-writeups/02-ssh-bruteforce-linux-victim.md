@@ -86,6 +86,10 @@ the valid credential, illustrating how quickly an unthrottled SSH service can be
 compromised even with a small candidate list — real-world attacks would typically
 use lists of millions of entries.
 
+![Hydra output with password candidates masked](../screenshots/03-hydra-success.png)
+
+*Figure 1: Hydra run against the firewall's WAN address. The password candidates are masked on purpose.*
+
 ### Raw log evidence (target-side)
 
 ```
@@ -129,6 +133,10 @@ guessing. Building detections on frequency/time-window patterns rather than
 individual events is a standard technique for keeping false-positive rates low
 in production SOC environments.
 
+![Wazuh alert for rule 5763](../screenshots/05-wazuh-bruteforce-rule.png)
+
+*Figure 2: Wazuh alert for rule 5763 (level 10, T1110). The `previous_output` field lists the failed log lines that triggered it.*
+
 ### Stage 2 — Escalation: failures followed by success
 
 | Field | Value |
@@ -158,6 +166,10 @@ Evasion/Persistence/Privilege Escalation) reflects that a successful brute-force
 compromise is not just a credential-access event — it is the pivot point that
 opens the door to every subsequent stage of an intrusion.
 
+![Wazuh alert for rule 40112](../screenshots/04-wazuh-success-rule.png)
+
+*Figure 3: Wazuh alert for rule 40112 (level 12, `rule.mail: true`, T1078 and T1110), fired by the accepted-password event.*
+
 ## Root Cause / Lessons Learned — Network Path Troubleshooting
 
 Before the attack could be executed, port scanning against the target's internal
@@ -184,6 +196,10 @@ After this change, a scan against the firewall's WAN address correctly returned
 return `filtered` — also expected and correct, since external hosts have no
 route to the internal subnet and should never reach it by any path other than
 through the firewall.
+
+![pfSense NAT port-forward rule for SSH](../screenshots/02-nat-rule.png)
+
+*Figure 4: pfSense NAT rule forwarding WAN port 22 to 10.10.10.105:22.*
 
 **Lesson:** In a segmented network, "is the service open" is not a single
 yes/no question — it depends on *which vantage point* you test from, and each
