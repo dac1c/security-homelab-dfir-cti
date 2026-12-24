@@ -26,21 +26,22 @@ system and a Red Team system — connected only through the home network, to
 keep the exercises realistic and the defensive side genuinely isolated.
 
 ```
-┌─────────────────────────────────────────┐          ┌──────────────────────────┐
-│  DESKTOP — Blue Team / SOC              │          │  LAPTOP — Red Team / CTI │
-│  (Ryzen 7 3700X · 16GB · VMware WS Pro) │          │  (i5 12th gen · VirtualBox)│
-│                                         │          │                          │
-│  ┌─────────────┐                        │          │  ┌────────────────────┐  │
-│  │  pfSense CE  │  WAN (bridged) ─────────┼───home─┼─►│  Kali Linux        │  │
-│  │  firewall/GW │                         │  network│  (attacker)         │   │
-│  └──────┬───────┘                         │        │  └────────────────────┘  │
-│         │ LAN 10.10.10.0/24               │        │  ┌────────────────────┐  │
-│  ┌──────┴───────┐   ┌──────────────────┐  │        │  │  OpenCTI / MISP    │  │
-│  │ Windows 11    │   │  Wazuh Manager   │  │       │  │  (27 svc, 3 feeds)    │
-│  │ target        │──►│  SIEM/XDR        │  │       │  └────────────────────┘  │
-│  │ + Sysmon      │   │  + Dashboard     │  │       │                          │
-│  └───────────────┘   └──────────────────┘  │       │                          │
-└─────────────────────────────────────────┘          └──────────────────────────┘
+┌────────────────────────────────────────────────────┐                ┌──────────────────────────────┐
+│ DESKTOP — Blue Team / SOC                          │                │ LAPTOP — Red Team / CTI      │
+│ Ryzen 7 3700X · 16 GB · VMware WS Pro              │                │ i5 12th gen · VirtualBox     │
+│                                                    │                │                              │
+│  ┌────────────────────┐  WAN (bridged)             │  home network  │  ┌────────────────────────┐  │
+│  │ pfSense CE         │───────────────────────────────────────────────►│ Kali Linux             │  │
+│  │ firewall / gateway │                            │                │  │ (attacker)             │  │
+│  └────────────────────┘                            │                │  └────────────────────────┘  │
+│            │                                       │                │                              │
+│            │  LAN 10.10.10.0/24                    │                │                              │
+│            ▼                                       │                │  ┌────────────────────────┐  │
+│  ┌────────────────────┐   ┌───────────────────────┐│                │  │ OpenCTI / MISP         │  │
+│  │ Windows 11 target  │──►│ Wazuh Manager         ││                │  │ 27 svc, 3 feeds        │  │
+│  │ + Sysmon           │   │ SIEM/XDR + Dashboard  ││                │  └────────────────────────┘  │
+│  └────────────────────┘   └───────────────────────┘│                │                              │
+└────────────────────────────────────────────────────┘                └──────────────────────────────┘
 ```
 
 *(Full diagram with IPs and NAT flow in* [*`network-diagrams/`*](./network-diagrams)*)*

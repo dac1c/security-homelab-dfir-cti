@@ -6,7 +6,7 @@
 *credentials*
 *secret*
 
-# === Docker (upcoming OpenCTI/MISP phase) ===
+# === Docker ===
 docker-compose.override.yml
 .docker/
 
