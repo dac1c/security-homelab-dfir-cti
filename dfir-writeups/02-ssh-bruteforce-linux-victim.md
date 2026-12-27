@@ -105,6 +105,10 @@ with hydra's default of multiple parallel connection attempts (Hydra's own outpu
 noted 15 parallel tasks were configured, capped to the server's concurrent
 connection limit).
 
+**Note on timestamps.** The evidence in this writeup comes from three systems with different time zones, so the clock values differ for the same event: the Hydra output shows 11:46 (UTC−4), the target's `sshd` log shows 15:46 (UTC), and the Wazuh dashboard shows 17:46 (UTC+2). All three correspond to the same moment.
+
+**Note on log order.** The `Accepted` line (15:46:48) appears earlier than the `Failed` lines (15:46:49–15:46:50) even though the exercise describes failures followed by a success. Hydra opened several SSH connections in parallel, and each connection is logged by its own `sshd-session` process when it finishes its authentication. The correct password was tried by one of the early connections, while other connections were still failing. This ordering is expected with parallel attempts.
+
 ## Detection Analysis
 
 Two Wazuh **built-in** rules fired, forming a clear two-stage detection story.
