@@ -72,7 +72,7 @@ keep the exercises realistic and the defensive side genuinely isolated.
 |[`detection-rules/`](./detection-rules)|Custom Wazuh detection rules, decoders and threat-intel lists written for specific attack patterns observed in this lab|
 |[`network-diagrams/`](./network-diagrams)|Network topology and NAT/routing diagrams|
 |[`cti-reports/`](./cti-reports)|Threat intelligence analyses (APT/malware campaigns) using OpenCTI/MISP|
-|[`docs/`](./docs)|Lab build documentation, [SOAR integration and detection-engineering lessons learned](./docs/soar-shuffle-and-lessons-learned.md)|
+|[`docs/`](./docs)|Setup notes: [Linux agent](./docs/linux-agent-integration/README.md) and [Windows agent](./docs/windows-agent-integration/README.md) integration (incl. Sysmon), [MISP](./docs/misp-docker-setup/README.md) and [OpenCTI](./docs/opencti-docker-setup/README.md) Docker setup, [SOAR integration and detection-engineering lessons learned](./docs/soar-shuffle-and-lessons-learned.md)|
 |[`screenshots/`](./screenshots)|Evidence screenshots (used in writeup #02; the other writeups include raw log excerpts in the text)|
 
 ---
