@@ -1,0 +1,120 @@
+<!--
+  Wazuh custom rules exported from the validated rule documents in detection-rules/*.md.
+  Final versions only (drafts and failed syntax attempts are documented in the .md files).
+  Target file on the Wazuh manager: /var/ossec/etc/rules/local_rules.xml
+
+  Validation status:
+    100010, 100011, 100012  - verified with live attack re-runs (see DFIR writeups)
+    100020 - 100023         - verified with wazuh-logtest (synthetic pfSense lines)
+    100024, 100025          - verified with wazuh-logtest (live test not completed)
+
+  Rules 100020-100025 need:
+    - decoders in local_decoder.xml (see detection-rules/local_decoder.xml)
+    - CDB lists copied from detection-rules/lists/*.txt to /var/ossec/etc/lists/
+      (file names without .txt) and registered in ossec.conf inside <ruleset>:
+        <list>etc/lists/arcanedoor-actor-ips</list>
+        <list>etc/lists/arcanedoor-multitenant-ips</list>
+        <list>etc/lists/secretblizzard-ips</list>
+  The lab no longer exists, so this export was not re-tested as a single file.
+-->
+
+<group name="windows,authentication,sysmon,">
+  <rule id="100010" level="12">
+    <if_sid>92657</if_sid>
+    <field name="win.eventdata.ipAddress" negate="yes">^10\.10\.10\.</field>
+    <description>NTLM Network Logon outside local network (Possible Pass-the-Hash / Lateral Movement)</description>
+    <mitre>
+      <id>T1550.002</id>
+    </mitre>
+  </rule>
+</group>
+
+<group name="windows,authentication,sysmon,">
+  <rule id="100011" level="12" timeframe="60">
+    <if_sid>92052</if_sid>
+    <if_matched_sid>92650</if_matched_sid>
+    <description>Correlated Lateral Movement: Service Creation followed by Suspicious Process Execution (Possible PsExec/Impacket)</description>
+    <mitre>
+      <id>T1021.002</id>
+      <id>T1569.002</id>
+      <id>T1059.003</id>
+    </mitre>
+    <options>alert_by_email</options>
+  </rule>
+</group>
+
+<group name="windows,authentication,sysmon,">
+  <rule id="100012" level="12" timeframe="120">
+    <if_matched_sid>67028</if_matched_sid>
+    <if_sid>61104</if_sid>
+    <description>Possible credential dumping: privileged logon followed by service configuration change (e.g. RemoteRegistry)</description>
+    <mitre>
+      <id>T1003</id>
+      <id>T1003.002</id>
+      <id>T1078</id>
+    </mitre>
+    <group>credential_dumping,</group>
+  </rule>
+</group>
+
+<group name="pfsense,threat_intel,">
+  <!-- Tier 1: likely actor-controlled ArcaneDoor infrastructure (Cisco Talos classification) -->
+  <rule id="100020" level="12">
+    <decoded_as>pfsense-filterlog</decoded_as>
+    <list field="srcip" lookup="address_match_key">etc/lists/arcanedoor-actor-ips</list>
+    <description>pfSense firewall: inbound traffic from likely actor-controlled ArcaneDoor IP (CTI Report 02)</description>
+    <mitre>
+      <id>T1133</id>
+    </mitre>
+    <group>arcanedoor,arcanedoor_actor,</group>
+  </rule>
+  <rule id="100021" level="12">
+    <decoded_as>pfsense-filterlog</decoded_as>
+    <list field="dstip" lookup="address_match_key">etc/lists/arcanedoor-actor-ips</list>
+    <description>pfSense firewall: traffic to likely actor-controlled ArcaneDoor IP (CTI Report 02)</description>
+    <mitre>
+      <id>T1133</id>
+    </mitre>
+    <group>arcanedoor,arcanedoor_actor,</group>
+  </rule>
+  <!-- Tier 2: multi-tenant / shared infrastructure listed by Talos (lower confidence) -->
+  <rule id="100022" level="8">
+    <decoded_as>pfsense-filterlog</decoded_as>
+    <list field="srcip" lookup="address_match_key">etc/lists/arcanedoor-multitenant-ips</list>
+    <description>pfSense firewall: inbound traffic from multi-tenant ArcaneDoor IP, lower confidence (CTI Report 02)</description>
+    <mitre>
+      <id>T1133</id>
+    </mitre>
+    <group>arcanedoor,arcanedoor_multitenant,</group>
+  </rule>
+  <rule id="100023" level="8">
+    <decoded_as>pfsense-filterlog</decoded_as>
+    <list field="dstip" lookup="address_match_key">etc/lists/arcanedoor-multitenant-ips</list>
+    <description>pfSense firewall: traffic to multi-tenant ArcaneDoor IP, lower confidence (CTI Report 02)</description>
+    <mitre>
+      <id>T1133</id>
+    </mitre>
+    <group>arcanedoor,arcanedoor_multitenant,</group>
+  </rule>
+</group>
+
+<group name="pfsense,threat_intel,">
+  <rule id="100024" level="12">
+    <decoded_as>pfsense-filterlog</decoded_as>
+    <list field="srcip" lookup="address_match_key">etc/lists/secretblizzard-ips</list>
+    <description>pfSense firewall: inbound traffic from Secret Blizzard AiTM infrastructure (CTI Report 03)</description>
+    <mitre>
+      <id>T1557</id>
+    </mitre>
+    <group>secretblizzard,</group>
+  </rule>
+  <rule id="100025" level="12">
+    <decoded_as>pfsense-filterlog</decoded_as>
+    <list field="dstip" lookup="address_match_key">etc/lists/secretblizzard-ips</list>
+    <description>pfSense firewall: traffic to Secret Blizzard AiTM infrastructure (CTI Report 03)</description>
+    <mitre>
+      <id>T1557</id>
+    </mitre>
+    <group>secretblizzard,</group>
+  </rule>
+</group>

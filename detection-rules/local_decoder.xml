@@ -1,0 +1,14 @@
+<!--
+  Wazuh custom decoders for pfSense filterlog (IPv4). Exported from detection-rules/100020-100023-arcanedoor-cdb-correlation.md.
+  Target file: /var/ossec/etc/decoders/local_decoder.xml
+-->
+
+<decoder name="pfsense-filterlog">
+  <prematch type="pcre2">(?:^|\s)\d*,\d*,\d*,\d+,\w+,match,</prematch>
+</decoder>
+
+<decoder name="pfsense-filterlog-ip4">
+  <parent>pfsense-filterlog</parent>
+  <regex type="pcre2">(?:^|\s)\d*,\d*,\d*,(\d+),(\w+),match,(\w+),(\w+),4,[^,]*,[^,]*,[^,]*,[^,]*,[^,]*,[^,]*,\d+,(\w+),\d+,(\d+\.\d+\.\d+\.\d+),(\d+\.\d+\.\d+\.\d+),(\d+),(\d+)</regex>
+  <order>tracker,interface,action,direction,protocol,srcip,dstip,srcport,dstport</order>
+</decoder>
